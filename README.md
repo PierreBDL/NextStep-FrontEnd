@@ -1,75 +1,58 @@
-# React + TypeScript + Vite
+# NextStep — Front-End
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Back-end: [NextStep-BackEnd](https://github.com/PierreBDL/NextStep-BackEnd)
 
-Currently, two official plugins are available:
+Web interface for NextStep, a platform to centralize and track internship and work-study applications.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with **React 19**, **TypeScript**, **Vite** and **Tailwind CSS**.
 
-## React Compiler
+## Requirements
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 20+
+- The [back-end API](https://github.com/PierreBDL/NextStep-BackEnd) running (default `http://localhost:8000`)
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+git clone https://github.com/PierreBDL/NextStep-FrontEnd.git
+cd NextStep-FrontEnd
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+npm install
+cp .env.example .env
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Running the project
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- App: http://localhost:5173 (must match `FRONT_URL` in the back-end `.env`, for CORS)
 
+## Environment variables
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Back-end API URL (default `http://localhost:8000`) |
+
+## Authentication
+
+- `/registration` calls `POST /auth/register`, then logs the user in automatically.
+- `/login` calls `POST /auth/login` and stores the JWT in `localStorage`.
+- Every request made through `src/services/api.ts` sends the token in the `Authorization` header.
+
+## Project structure
+
+```
+src/
+├── App.tsx               # routes
+├── components/
+│   ├── FormTemplate.tsx  # shared form (login / registration)
+│   └── AuthSidePanel.tsx # left panel of the auth pages
+├── interfaces/           # TypeScript types (form fields, API user)
+├── pages/                # one component per page
+└── services/
+    ├── api.ts            # fetch wrapper + API error handling
+    ├── auth.ts           # register / login / me calls
+    └── session.ts        # token + user storage
 ```
