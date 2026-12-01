@@ -1,9 +1,19 @@
-export interface FormFieldTemplate {
-    label: string,
-    id: string,
-    inputType: string
+interface BaseField {
+    label: string
+    id: string
     placeholder?: string
-    value: any,
-    setter: (v: any) => void 
     isRequire: boolean
 }
+
+export interface TextFieldTemplate extends BaseField {
+    inputType: 'text' | 'email' | 'password'
+    value: string
+    setter: (value: string) => void
+}
+
+export interface FileFieldTemplate extends BaseField {
+    inputType: 'file'
+    setter: (file: File | null) => void
+}
+
+export type FormFieldTemplate = TextFieldTemplate | FileFieldTemplate
