@@ -47,8 +47,7 @@ npm run dev
 src/
 ├── App.tsx               # routes
 ├── components/
-│   ├── FormTemplate.tsx  # shared form (login / registration)
-│   └── AuthSidePanel.tsx # left panel of the auth pages
+│   └── FormTemplate.tsx  # shared form (login / registration)
 ├── interfaces/           # TypeScript types (form fields, API user)
 ├── pages/                # one component per page
 └── services/
