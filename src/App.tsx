@@ -5,6 +5,7 @@ import RegistrationPage from './pages/RegistrationPage'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import NotFoundPage from "./pages/NotFoundPage";
+import ApplicationsPage from './pages/ApplicationsPage'
 
 function App() {
   return (
@@ -15,7 +16,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
 
         <Route element={<CommonPage />} >
-        
+          <Route path="/candidate" element={<ApplicationsPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
