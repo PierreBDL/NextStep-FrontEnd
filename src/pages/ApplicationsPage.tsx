@@ -38,8 +38,8 @@ export default function ApplicationsPage () {
         <div className="flex flex-row justify-around gap-4 min-h-dvh">
             {
                 columns.map(column => 
-                    <div key={column.label} className="bg-[#F5F4EF] h-full">
-                        <div className="flex flex-row gap-2 items-center justify-center">
+                    <div key={column.label} className="bg-[#F5F4EF] shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
+                        <div className="flex flex-row gap-2 items-center justify-center border-b py-2 border-b-black mb-4">
                             <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{backgroundColor: column.color}}></span>
                             <h3>{column.label}</h3>
                         </div>

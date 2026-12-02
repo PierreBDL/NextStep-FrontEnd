@@ -50,7 +50,7 @@ export default function CommonPage() {
     ]
 
     return (
-        <div className="flex min-h-dvh bg-[#F5F4EF]">
+        <div className="flex min-h-dvh w-full bg-white">
             {
                 // Overlay mobile
                 isMenuOpen && (
