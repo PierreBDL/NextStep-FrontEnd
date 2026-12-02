@@ -1,3 +1,6 @@
+import {ApplicationData} from '../example/ApplicationData'
+import ApplicationCard from '../components/ApplicationCard'
+
 interface columnProps {
     label: string
     color: string
@@ -40,6 +43,8 @@ export default function ApplicationsPage () {
                             <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{backgroundColor: column.color}}></span>
                             <h3>{column.label}</h3>
                         </div>
+
+                        <ApplicationCard data={ApplicationData} ></ApplicationCard>
                     </div>
                 )
             }

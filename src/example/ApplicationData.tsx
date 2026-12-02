@@ -1,6 +1,6 @@
 import { type ApplicationCardProps } from '../interfaces/ApplicationInt'
 
-let ApplicationData: ApplicationCardProps[] = [
+export let ApplicationData: ApplicationCardProps[] = [
     {
         company: "TotalEnergie",
         job: "Développeur Front-End React",
