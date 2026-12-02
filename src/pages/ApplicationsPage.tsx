@@ -1,7 +1,48 @@
+interface columnProps {
+    label: string
+    color: string
+}
+
 export default function ApplicationsPage () {
+    let columns: columnProps[] = [
+        {
+            label: "A Postuler",
+            color: "#94A3B8"
+        },
+        {
+            label: "Envoyées",
+            color: "#4F46E5"
+        },
+        {
+            label: "Relance",
+            color: "#F59E0B"
+        },
+        {
+            label: "Entretiens",
+            color: "#0EA5E9"
+        },
+        {
+            label: "Acceptées",
+            color: "#16A34A"
+        },
+        {
+            label: "Refusées",
+            color: "#E11D48"
+        }
+    ]
+
     return (
-        <div>
-            
+        <div className="flex flex-row justify-around gap-4 min-h-dvh">
+            {
+                columns.map(column => 
+                    <div key={column.label} className="bg-[#F5F4EF] h-full">
+                        <div className="flex flex-row gap-2 items-center justify-center">
+                            <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{backgroundColor: column.color}}></span>
+                            <h3>{column.label}</h3>
+                        </div>
+                    </div>
+                )
+            }
         </div>
     )
 }
