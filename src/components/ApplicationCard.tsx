@@ -2,19 +2,20 @@ import { type ApplicationCardProps } from '../interfaces/ApplicationInt'
 
 interface ApplicationCardDataProps {
     data: ApplicationCardProps[]
+    color: string
 }
 
-export default function ApplicationCard ({data}: ApplicationCardDataProps) {
+export default function ApplicationCard ({data, color}: ApplicationCardDataProps) {
     return (
-        <div>
+        <div className='flex flex-col gap-2'>
             {
                 data.map(application => (
-                    <div>
-                        <p>{application.company}</p>
-                        <h2>{application.job}</h2>
-                        <div>
-                            <p>{application.source}</p>
-                            <p>{application.date.toLocaleDateString("fr-FR")}</p>
+                    <div className='border rounded-lg p-2 w-64 flex flex-col gap-1.5' style={{borderColor: color}}>
+                        <p className='text-sm text-gray-500'>{application.company}</p>
+                        <h2 className='font-semibold text-lg'>{application.job}</h2>
+                        <div className='flex flex-row justify-between px-2 items-center'>
+                            <p className='text-xs bg-[#fbe8bf] max-w-[45%] p-1 rounded-lg px-2 text-center'>{application.source}</p>
+                            <p className='text-xs'>Ajouté le {application.date.toLocaleDateString("fr-FR")}</p>
                         </div>
                     </div>
                 ))

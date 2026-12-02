@@ -44,7 +44,7 @@ export default function ApplicationsPage () {
                             <h3>{column.label}</h3>
                         </div>
 
-                        <ApplicationCard data={ApplicationData} ></ApplicationCard>
+                        <ApplicationCard data={ApplicationData} color={column.color}></ApplicationCard>
                     </div>
                 )
             }
