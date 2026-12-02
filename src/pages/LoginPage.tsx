@@ -1,12 +1,18 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { type FormFieldTemplate } from '../interfaces/FormInt'
 import FormTemplate from '../components/FormTemplate'
+import { login } from "../services/auth"
+import { getErrorMessage } from "../services/api"
 
-export default function RegistrationPage() {
+export default function LoginPage() {
+
+    // Email pre-filled when coming from the registration page
+    const location = useLocation()
+    const registeredEmail = (location.state as { email?: string } | null)?.email ?? ""
 
     // Input States
-    const [email, setEmail] = useState<string>("")
+    const [email, setEmail] = useState<string>(registeredEmail)
     const [password, setPassword] = useState<string>("")
 
     const fields: FormFieldTemplate[] = [
@@ -30,11 +36,25 @@ export default function RegistrationPage() {
         }
     ]
 
-    // Errors
+    // Errors / Loading
     const [errorLogin, setErrorLogin] = useState<string>("")
+    const [isLoading, setIsLoading] = useState<boolean>(false)
 
     // Navigate
     const navigate = useNavigate()
+
+    const handleLogin = async () => {
+        setErrorLogin("")
+        setIsLoading(true)
+        try {
+            await login({ email: email.trim(), password })
+            navigate("/")
+        } catch (err) {
+            setErrorLogin(getErrorMessage(err, { 401: "Courriel ou mot de passe incorrect" }))
+        } finally {
+            setIsLoading(false)
+        }
+    }
 
     return (
         <div className="flex flex-row max-w-screen w-full">
@@ -82,7 +102,7 @@ export default function RegistrationPage() {
 
                 </div>
             </div>
-            <FormTemplate title="connexion" fields={fields} error={errorLogin}></FormTemplate>
+            <FormTemplate title="connexion" fields={fields} error={errorLogin} isLoading={isLoading} onSubmit={handleLogin} />
         </div>
     )
 }
