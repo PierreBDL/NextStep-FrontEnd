@@ -1,6 +1,6 @@
 import {ApplicationData} from '../example/ApplicationData'
 import ApplicationCard from '../components/ApplicationCard'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
 interface columnProps {
     label: string
