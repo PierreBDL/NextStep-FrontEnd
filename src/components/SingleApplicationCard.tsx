@@ -1,0 +1,45 @@
+import { useState } from 'react'
+import { type ApplicationCardProps } from '../interfaces/ApplicationInt'
+
+interface SingleApplicationCardProps {
+    application: ApplicationCardProps
+    color: string
+    isMovingOnParent: boolean
+}
+
+export default function SingleApplicationCard({ application, color, isMovingOnParent }: SingleApplicationCardProps) {
+
+    /* Drag and move */
+    const [isClicking, setIsClicking] = useState<boolean>(false)
+    const [lastX, setLastX] = useState<number>(0)
+    const [lastY, setLastY] = useState<number>(0)
+    const [x, setX] = useState(0)
+    const [y, setY] = useState(0)
+
+    const handleMove = (e: React.MouseEvent<HTMLSpanElement>) => {
+        if (!isClicking || isMovingOnParent) {
+            return
+        }
+
+        setX(prev => prev + (e.clientX - lastX))
+        setY(prev => prev + (e.clientY - lastY))
+        setLastX(e.clientX)
+        setLastY(e.clientY)
+    }
+
+    return (
+        <span className='border rounded-lg hover:cursor-pointer hover:ring-1 p-2 bg-white w-64 flex flex-col gap-1.5'
+            style={{ borderColor: color, transform: `translate(${x}px, ${y}px)` }}
+            onMouseDown={(e) => { e.stopPropagation(); setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX); setLastY(e.clientY) }}
+            onMouseUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+            onMouseLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+            onMouseMove={handleMove}>
+            <p className='text-sm text-gray-500'>{application.company}</p>
+            <h2 className='font-semibold text-lg'>{application.job}</h2>
+            <div className='flex flex-row justify-between px-2 items-center'>
+                <p className='text-xs bg-[#fbe8bf] max-w-[45%] p-1 rounded-lg px-2 text-center'>{application.source}</p>
+                <p className='text-xs'>Ajouté le {application.date.toLocaleDateString("fr-FR")}</p>
+            </div>
+        </span>
+    )
+}
