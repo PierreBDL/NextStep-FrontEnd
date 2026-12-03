@@ -1,13 +1,20 @@
 import { useState } from 'react'
 import { type ApplicationCardProps } from '../interfaces/ApplicationInt'
+import { type columnProps } from '../pages/ApplicationsPage'
+import { type states } from '../interfaces/ApplicationInt'
+import { UseCandidate } from '../hooks/Candidate'
 
 interface SingleApplicationCardProps {
+    colums: columnProps[]
     application: ApplicationCardProps
     color: string
     isMovingOnParent: boolean
 }
 
-export default function SingleApplicationCard({ application, color, isMovingOnParent }: SingleApplicationCardProps) {
+export default function SingleApplicationCard({ colums, application, color, isMovingOnParent }: SingleApplicationCardProps) {
+
+    // Use Candidate
+    const { moveApplication } = UseCandidate()
 
     /* Drag and move */
     const [isClicking, setIsClicking] = useState<boolean>(false)
@@ -27,11 +34,29 @@ export default function SingleApplicationCard({ application, color, isMovingOnPa
         setLastY(e.clientY)
     }
 
+    const stopHandleMove = (e: any) => {
+        setIsClicking(false)
+        e.currentTarget.style.cursor = "default"
+
+        // Check if we are on a column
+        const elOnCursor = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.hasAttribute("data-column"))?.getAttribute("data-column")
+
+        // Check if data is enable
+        const matchedColumn = colums.find(col => col.label === elOnCursor)
+
+        if (matchedColumn) {
+            moveApplication(application, matchedColumn.label as states)
+        }
+
+        setX(0)
+        setY(0)
+    }
+
     return (
         <span className='border rounded-lg hover:cursor-pointer hover:ring-1 p-2 bg-white w-64 flex flex-col gap-1.5'
             style={{ borderColor: color, transform: `translate(${x}px, ${y}px)` }}
             onMouseDown={(e) => { e.stopPropagation(); setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX); setLastY(e.clientY) }}
-            onMouseUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+            onMouseUp={(e) => stopHandleMove(e)}
             onMouseLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
             onMouseMove={handleMove}>
             <p className='text-sm text-gray-500'>{application.company}</p>
