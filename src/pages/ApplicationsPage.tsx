@@ -1,5 +1,6 @@
 import {ApplicationData} from '../example/ApplicationData'
 import ApplicationCard from '../components/ApplicationCard'
+import { useRef, useState } from 'react'
 
 interface columnProps {
     label: string
@@ -38,8 +39,25 @@ export default function ApplicationsPage () {
         alert("Ajouter à " + column)
     }
 
+    /* Drag and scroll */
+    const [isClicking, setIsClicking] = useState<boolean>(false)
+    const [lastX, setLastX] = useState<number>(0)
+
+    const scrollMouse = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!isClicking) {
+            return
+        }
+
+        e.currentTarget.scrollLeft -= e.clientX - lastX
+        setLastX(e.clientX)
+    }
+
     return (
-        <div className="flex flex-row justify-around gap-4 min-h-dvh">
+        <div className="flex flex-row justify-around gap-4 min-h-dvh overflow-x-auto select-none"
+            onMouseDown={(e) => {setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX)}}
+            onMouseUp={(e) => {setIsClicking(false) ; e.currentTarget.style.cursor = "default"}}
+            onMouseLeave={(e) => {setIsClicking(false) ; e.currentTarget.style.cursor = "default"}}
+            onMouseMove={scrollMouse}>
             {
                 columns.map(column => 
                     <div key={column.label} className="bg-[#F5F4EF] shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
