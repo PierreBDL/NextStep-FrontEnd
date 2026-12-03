@@ -34,6 +34,10 @@ export default function ApplicationsPage () {
         }
     ]
 
+    const clickTest = (column: string) => {
+        alert("Ajouter à " + column)
+    }
+
     return (
         <div className="flex flex-row justify-around gap-4 min-h-dvh">
             {
@@ -44,7 +48,11 @@ export default function ApplicationsPage () {
                             <h3>{column.label}</h3>
                         </div>
 
-                        <ApplicationCard data={ApplicationData} color={column.color}></ApplicationCard>
+                        <ApplicationCard data={ApplicationData.filter(card => card.state === column.label)} color={column.color}></ApplicationCard>
+                    
+                        <button onClick={() => clickTest(column.label)} className='flex py-3 justify-self-center self-center hover:cursor-pointer'>
+                            + Ajouter
+                        </button>
                     </div>
                 )
             }
