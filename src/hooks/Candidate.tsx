@@ -20,7 +20,7 @@ export function CandidateProvider ({children}: {children: ReactNode}) {
     const moveApplication = (target: ApplicationCardProps, newState: states) => {
         setApplications(prev =>
             prev.map(item =>
-                item === target ? { ...item, state: newState } : item
+                item.id === target.id ? { ...item, state: newState } : item
             )
         )
     }

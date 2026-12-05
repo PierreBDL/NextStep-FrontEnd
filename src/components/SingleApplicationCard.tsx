@@ -55,10 +55,10 @@ export default function SingleApplicationCard({ colums, application, color, isMo
     return (
         <span className='border rounded-lg hover:cursor-pointer hover:ring-1 p-2 bg-white w-64 flex flex-col gap-1.5'
             style={{ borderColor: color, transform: `translate(${x}px, ${y}px)` }}
-            onMouseDown={(e) => { e.stopPropagation(); setIsClicking(true); e.currentTarget.style.cursor = "grabbing"; setLastX(e.clientX); setLastY(e.clientY) }}
-            onMouseUp={(e) => stopHandleMove(e)}
-            onMouseLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
-            onMouseMove={handleMove}>
+            onPointerDown={(e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setIsClicking(true); e.currentTarget.style.cursor = "grabbing"; setLastX(e.clientX); setLastY(e.clientY) }}
+            onPointerUp={(e) => stopHandleMove(e)}
+            
+            onPointerMove={handleMove}>
             <p className='text-sm text-gray-500'>{application.company}</p>
             <h2 className='font-semibold text-lg'>{application.job}</h2>
             <div className='flex flex-row justify-between px-2 items-center'>

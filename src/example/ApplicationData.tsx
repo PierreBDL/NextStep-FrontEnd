@@ -2,6 +2,7 @@ import { type ApplicationCardProps } from '../interfaces/ApplicationInt'
 
 export let ApplicationData: ApplicationCardProps[] = [
     {
+        id: 1,
         company: "TotalEnergie",
         job: "Développeur Front-End React",
         source: "HelloWork",
@@ -9,6 +10,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "A Postuler"
     },
     {
+        id: 2,
         company: "Doctolib",
         job: "Ingénieur Front-End TypeScript",
         source: "Welcome to the Jungle",
@@ -16,6 +18,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "A Postuler"
     },
     {
+        id: 3,
         company: "OVHcloud",
         job: "Développeur Web React / Next.js",
         source: "LinkedIn",
@@ -23,6 +26,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Envoyées"
     },
     {
+        id: 4,
         company: "Back Market",
         job: "Front-End Engineer",
         source: "Site carrière",
@@ -30,6 +34,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Envoyées"
     },
     {
+        id: 5,
         company: "Decathlon Digital",
         job: "Développeur Front-End UI",
         source: "HelloWork",
@@ -37,6 +42,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Relance"
     },
     {
+        id: 6,
         company: "Alan",
         job: "Product Engineer Front-End",
         source: "Welcome to the Jungle",
@@ -44,6 +50,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Relance"
     },
     {
+        id: 7,
         company: "Cdiscount",
         job: "Développeur Front-End React",
         source: "LinkedIn",
@@ -51,6 +58,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Entretiens"
     },
     {
+        id: 8,
         company: "Qonto",
         job: "Front-End Software Engineer",
         source: "LinkedIn",
@@ -58,6 +66,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Entretiens"
     },
     {
+        id: 9,
         company: "Capgemini",
         job: "Développeur Front-End Angular / React",
         source: "France Travail",
@@ -65,6 +74,7 @@ export let ApplicationData: ApplicationCardProps[] = [
         state: "Acceptées"
     },
     {
+        id: 10,
         company: "BlaBlaCar",
         job: "Développeur Front-End Web",
         source: "Site carrière",

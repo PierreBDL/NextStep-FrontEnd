@@ -14,8 +14,8 @@ export default function ApplicationCard({ colums, data, color, isMovingOnParent 
     return (
         <div className='flex flex-col gap-2'>
             {
-                data.map((application, index) => (
-                    <SingleApplicationCard key={index} colums={colums} application={application} color={color} isMovingOnParent={isMovingOnParent} />
+                data.map(application => (
+                    <SingleApplicationCard key={application.id} colums={colums} application={application} color={color} isMovingOnParent={isMovingOnParent} />
                 ))
             }
         </div>

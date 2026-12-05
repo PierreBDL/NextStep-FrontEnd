@@ -1,5 +1,5 @@
-import {ApplicationData} from '../example/ApplicationData'
 import ApplicationCard from '../components/ApplicationCard'
+import { UseCandidate } from '../hooks/Candidate'
 import { useState } from 'react'
 
 export interface columnProps {
@@ -7,7 +7,11 @@ export interface columnProps {
     color: string
 }
 
-export default function ApplicationsPage () {
+export default function ApplicationsPage() {
+
+    // Exemple data
+    const { applications } = UseCandidate()
+
     let columns: columnProps[] = [
         {
             label: "A Postuler",
@@ -54,20 +58,20 @@ export default function ApplicationsPage () {
 
     return (
         <div className="flex flex-row justify-around gap-4 min-h-dvh overflow-x-auto select-none"
-            onMouseDown={(e) => {setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX)}}
-            onMouseUp={(e) => {setIsClicking(false) ; e.currentTarget.style.cursor = "default"}}
-            onMouseLeave={(e) => {setIsClicking(false) ; e.currentTarget.style.cursor = "default"}}
-            onMouseMove={scrollMouse}>
+            onPointerDown={(e) => { setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX) }}
+            onPointerUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+            onPointerLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+            onPointerMove={scrollMouse}>
             {
-                columns.map(column => 
-                    <div key={column.label} className="bg-[#F5F4EF] shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
+                columns.map(column =>
+                    <div data-column={column.label} key={column.label} className="bg-[#F5F4EF] w-72 shrink-0 shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
                         <div className="flex flex-row gap-2 items-center justify-center border-b py-2 border-b-black mb-4">
-                            <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{backgroundColor: column.color}}></span>
+                            <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{ backgroundColor: column.color }}></span>
                             <h3>{column.label}</h3>
                         </div>
 
-                        <ApplicationCard data-column={column.label} colums={columns} data={ApplicationData.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
-                    
+                        <ApplicationCard colums={columns} data={applications.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
+
                         <button onClick={() => clickTest(column.label)} className='flex py-3 justify-self-center self-center hover:cursor-pointer'>
                             + Ajouter
                         </button>
