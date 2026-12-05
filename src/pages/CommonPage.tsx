@@ -1,5 +1,5 @@
 import { Outlet, NavLink } from 'react-router-dom'
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import searchImg from '../assets/Search.png'
 import avatarImg from '../assets/avatar.png'
@@ -8,15 +8,18 @@ import burgerImg from '../assets/burger.png'
 export default function CommonPage() {
     const [isMenuOpen, setIsMenuOpen] = useState<boolean>(true)
 
+    // Nom de la page en cours
+    const location = useLocation();
+
     const links = [
         {
             name: "Tableau de bord",
-            path: "/",
+            path: "/dashboard",
             icon: "icones-menu/dashboard.svg"
         },
         {
             name: "Candidatures",
-            path: "/candidatures",
+            path: "/candidate",
             icon: "icones-menu/candidatures.svg"
         },
         {
@@ -46,11 +49,8 @@ export default function CommonPage() {
         },
     ]
 
-    // Nom de la page en cours
-    const location = useLocation();
-
     return (
-        <div className="flex min-h-dvh bg-[#F5F4EF]">
+        <div className="flex min-h-dvh w-full bg-white">
             {
                 // Overlay mobile
                 isMenuOpen && (
@@ -73,7 +73,7 @@ export default function CommonPage() {
                         {
                             links.map(link => (
                                 <NavLink key={link.path} to={link.path} onClick={() => setIsMenuOpen(false)} className={`flex flex-row gap-2 items-center max-w-full text-gray-400 rounded-xl hover:bg-[#262838] px-4 py-2 ${location.pathname === link.path ? "bg-[#262838]" : null}`}>
-                                    <img src={"/public/" + link.icon} alt="" className="w-7 h-7 brightness-0 invert" />
+                                    <img src={"/" + link.icon} alt="" className="w-7 h-7 brightness-0 invert" />
                                     <span>{link.name}</span>
                                 </NavLink>
                             ))
