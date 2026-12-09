@@ -44,7 +44,7 @@ export default function ApplicationsPage() {
 
     const [isVisible, setIsVisible] = useState<boolean>(false)
 
-    const clickTest = (column: string) => {
+    const clickTest = () => {
         setIsVisible(true)
     }
 
@@ -80,7 +80,7 @@ export default function ApplicationsPage() {
 
                             <ApplicationCard colums={columns} data={applications.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
 
-                            <button onClick={() => clickTest(column.label)} className='flex py-3 justify-self-center self-center hover:cursor-pointer'>
+                            <button onClick={() => clickTest()} className='flex py-3 justify-self-center self-center hover:cursor-pointer'>
                                 + Ajouter
                             </button>
                         </div>

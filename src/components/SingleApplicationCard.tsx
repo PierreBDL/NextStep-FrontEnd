@@ -11,7 +11,7 @@ interface SingleApplicationCardProps {
     isMovingOnParent: boolean
 }
 
-export default function SingleApplicationCard({ colums, application, color, isMovingOnParent }: SingleApplicationCardProps) {
+export default function SingleApplicationCard({ colums, application, isMovingOnParent }: SingleApplicationCardProps) {
 
     // Use Candidate
     const { moveApplication } = UseCandidate()

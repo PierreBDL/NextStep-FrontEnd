@@ -1,7 +1,7 @@
 import { Outlet, NavLink } from 'react-router-dom'
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import searchImg from '../assets/Search.png'
+//import searchImg from '../assets/Search.png'
 import avatarImg from '../assets/avatar.png'
 import burgerImg from '../assets/burger.png'
 
