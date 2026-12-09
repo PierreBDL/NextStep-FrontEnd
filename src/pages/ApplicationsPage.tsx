@@ -1,5 +1,6 @@
 import ApplicationCard from '../components/ApplicationCard'
 import { UseCandidate } from '../hooks/Candidate'
+import ApplicationModal from '../components/ApplicationModal'
 import { useState } from 'react'
 
 export interface columnProps {
@@ -39,8 +40,12 @@ export default function ApplicationsPage() {
         }
     ]
 
+    // Add new card
+
+    const [isVisible, setIsVisible] = useState<boolean>(false)
+
     const clickTest = (column: string) => {
-        alert("Ajouter à " + column)
+        setIsVisible(true)
     }
 
     /* Drag and scroll */
@@ -57,27 +62,31 @@ export default function ApplicationsPage() {
     }
 
     return (
-        <div className="flex flex-row justify-around gap-4 min-h-dvh overflow-x-auto select-none"
-            onPointerDown={(e) => { setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX) }}
-            onPointerUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
-            onPointerLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
-            onPointerMove={scrollMouse}>
-            {
-                columns.map(column =>
-                    <div data-column={column.label} key={column.label} className="bg-[#F5F4EF] w-72 shrink-0 shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
-                        <div className="flex flex-row gap-2 items-center justify-center border-b py-2 border-b-black mb-4">
-                            <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{ backgroundColor: column.color }}></span>
-                            <h3>{column.label}</h3>
+        <div>
+            <div className="flex flex-row justify-around gap-4 min-h-dvh overflow-x-auto select-none"
+                onPointerDown={(e) => { setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX) }}
+                onPointerUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+                onPointerLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
+                onPointerMove={scrollMouse}>
+                {
+                    columns.map(column =>
+                        <div data-column={column.label} key={column.label} className="bg-[#F5F4EF] w-72 shrink-0 shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
+                            <div className="flex flex-row gap-2 items-center justify-center border-b py-2 border-b-black mb-4">
+                                <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{ backgroundColor: column.color }}></span>
+                                <h3>{column.label}</h3>
+                            </div>
+
+                            <ApplicationCard colums={columns} data={applications.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
+
+                            <button onClick={() => clickTest(column.label)} className='flex py-3 justify-self-center self-center hover:cursor-pointer'>
+                                + Ajouter
+                            </button>
                         </div>
+                    )
+                }
+            </div>
 
-                        <ApplicationCard colums={columns} data={applications.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
-
-                        <button onClick={() => clickTest(column.label)} className='flex py-3 justify-self-center self-center hover:cursor-pointer'>
-                            + Ajouter
-                        </button>
-                    </div>
-                )
-            }
+            <ApplicationModal isVisible={isVisible} />
         </div>
     )
 }
