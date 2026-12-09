@@ -88,7 +88,7 @@ export default function ApplicationsPage() {
                 }
             </div>
 
-            <ApplicationModal isVisible={isVisible} />
+            <ApplicationModal isVisible={isVisible} setterIsvisible={setIsVisible} />
         </div>
     )
 }

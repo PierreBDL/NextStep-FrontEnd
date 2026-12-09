@@ -1,11 +1,13 @@
 import { useState } from "react"
 import { type states } from '../interfaces/ApplicationInt'
+import { UseCandidate } from "../hooks/Candidate"
 
 interface ApplicationModalProps {
     isVisible: boolean
+    setterIsvisible: (value: boolean) => void
 }
 
-export default function ApplicationModal({ isVisible = false }: ApplicationModalProps) {
+export default function ApplicationModal({ isVisible = false, setterIsvisible }: ApplicationModalProps) {
 
     // Fields
     const [title, setTitle] = useState<string>("")
@@ -22,6 +24,20 @@ export default function ApplicationModal({ isVisible = false }: ApplicationModal
         "Acceptées",
         "Refusées"
     ]
+
+    // Hook candidate
+    const { addApplication } = UseCandidate()
+
+    // Submit
+    const handleSubmit = () => {
+        addApplication(title, company, source, state)
+
+        setterIsvisible(false)
+        setTitle("")
+        setCompany("")
+        setSource("")
+        setState("A Postuler")
+    }
 
     return (
         <div className={`${isVisible ? "flex" : "hidden"} fixed inset-0 z-999 justify-center items-center`}>
@@ -54,10 +70,10 @@ export default function ApplicationModal({ isVisible = false }: ApplicationModal
                     </div>
 
                     <div className="mt-2 flex items-center justify-end gap-2.5 border-t border-[#E6E4DC] pt-4">
-                        <button type="button" className="rounded-lg border border-[#E6E4DC] bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-[#F5F4EF]">
+                        <button type="button" onClick={() => setterIsvisible(false)} className="rounded-lg border border-[#E6E4DC] bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-[#F5F4EF]">
                             Annuler
                         </button>
-                        <button type="submit" className="rounded-lg bg-[#ffcb57] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#d5a94a]">
+                        <button type="submit" onClick={(e) => { e.preventDefault(); handleSubmit() }} className="rounded-lg bg-[#ffcb57] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#d5a94a]">
                             Ajouter
                         </button>
                     </div>
