@@ -53,7 +53,7 @@ export default function SingleApplicationCard({ colums, application, color, isMo
     }
 
     return (
-        <span style={{ borderColor: "000000", transform: `translate(${x}px, ${y}px)`}} className='border rounded-lg hover:cursor-pointer hover:ring-1 p-2 w-64 flex flex-col gap-1.5'
+        <span style={{ borderColor: "000000", transform: `translate(${x}px, ${y}px)`}} className={`border rounded-lg hover:cursor-pointer hover:ring-1 p-2 w-64 flex flex-col gap-1.5 ${isClicking ? "bg-white z-400" : null}`}
             onPointerDown={(e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setIsClicking(true); e.currentTarget.style.cursor = "grabbing"; setLastX(e.clientX); setLastY(e.clientY) }}
             onPointerUp={(e) => stopHandleMove(e)}
             
