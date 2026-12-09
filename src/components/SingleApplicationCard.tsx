@@ -34,7 +34,7 @@ export default function SingleApplicationCard({ colums, application, color, isMo
         setLastY(e.clientY)
     }
 
-    const stopHandleMove = (e: any) => {
+    const stopHandleMove = (e: React.MouseEvent<HTMLSpanElement>) => {
         setIsClicking(false)
         e.currentTarget.style.cursor = "default"
 
