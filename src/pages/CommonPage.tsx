@@ -58,7 +58,7 @@ export default function CommonPage() {
                 )
             }
 
-            <aside className={`fixed justify-between items-center inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] flex-col overflow-y-auto bg-[#12131C] p-4 transition-transform duration-300 md:static md:h-full md:shrink-0 md:translate-x-0 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}>
+            <aside className={`fixed justify-between items-center inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-[#12131C] p-4 transition-transform duration-300 md:static md:h-full md:shrink-0 md:translate-x-0 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}>
                 <div>
                     <div className="flex flex-row items-center justify-center gap-1 border-b border-gray-200 mb-10">
                         <div className="flex mb-2 justify-center items-center gap-2">
@@ -81,7 +81,7 @@ export default function CommonPage() {
                     </nav>
                 </div>
 
-                <button className={`flex items-center gap-4 text-white p-2 px-5 bg-[#262838] rounded-2xl hover:bg-[#333548] hover:cursor-pointer`} onClick={() => alert("Mon compte")}>
+                <button className={`flex items-center gap-4 w-full text-white p-2 px-5 bg-[#262838] rounded-2xl hover:bg-[#333548] hover:cursor-pointer`} onClick={() => alert("Mon compte")}>
                     <img className="w-8 h-8" src={avatarImg} alt="Mon compte" />
                     <div className="flex flex-col items-start justify-center">
                         <p className='text-lg'> Utilisateur </p>
