@@ -70,10 +70,12 @@ export default function ApplicationsPage() {
                 onPointerMove={scrollMouse}>
                 {
                     columns.map(column =>
-                        <div data-column={column.label} key={column.label} className="bg-[#F5F4EF] w-72 shrink-0 shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg">
+                        <div data-column={column.label} key={column.label} className={`bg-[#F9F8F8] w-72 shrink-0 shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg`}>
                             <div className="flex flex-row gap-2 items-center justify-center border-b py-2 border-b-black mb-4">
+                                {/*
                                 <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{ backgroundColor: column.color }}></span>
-                                <h3>{column.label}</h3>
+                                */}
+                                <h3 className='font-bold'>{column.label}</h3>
                             </div>
 
                             <ApplicationCard colums={columns} data={applications.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
