@@ -12,7 +12,7 @@ export default function ApplicationsPage() {
     // Exemple data
     const { applications } = UseCandidate()
 
-    let columns: columnProps[] = [
+    const columns: columnProps[] = [
         {
             label: "A Postuler",
             color: "#94A3B8"
