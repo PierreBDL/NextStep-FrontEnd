@@ -62,15 +62,15 @@ export default function ApplicationsPage() {
     }
 
     return (
-        <div>
-            <div className="flex flex-row justify-around gap-4 min-h-dvh overflow-x-auto select-none"
+        <div className="h-full">
+            <div className="flex h-full flex-row items-start justify-start gap-4 overflow-x-auto pb-4 select-none" id='containerColumnsApplicationPage'
                 onPointerDown={(e) => { setIsClicking(true); e.currentTarget.style.cursor = "pointer"; setLastX(e.clientX) }}
                 onPointerUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
                 onPointerLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
                 onPointerMove={scrollMouse}>
                 {
                     columns.map(column =>
-                        <div data-column={column.label} key={column.label} className={`bg-[#F9F8F8] w-72 shrink-0 shadow-xl border border-gray-300 h-full p-2 py-2 px-3 rounded-lg`}>
+                        <div data-column={column.label} key={column.label} className={`flex w-72 shrink-0 flex-col rounded-lg border border-gray-300 bg-[#F9F8F8] px-3 py-2 shadow-xl`}>
                             <div className="flex flex-row gap-2 items-center justify-center border-b py-2 border-b-black mb-4">
                                 {/*
                                 <span className={`inline-block w-3.5 h-3.5 rounded-full`} style={{ backgroundColor: column.color }}></span>
