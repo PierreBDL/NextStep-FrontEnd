@@ -91,7 +91,7 @@ export default function CommonPage() {
             </aside>
 
             <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-                <header className="flex shrink-0 items-center gap-3 p-4">
+                <header className="flex shrink-0 items-center gap-3 p-4 md:hidden">
                     <button className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                         <img src={burgerImg} alt="" />
                     </button>
@@ -106,7 +106,7 @@ export default function CommonPage() {
                     */}
                 </header>
 
-                <main className="min-h-0 flex-1 w-full overflow-y-auto p-4 md:p-6">
+                <main className="min-h-0 flex-1 w-full min-w-0 overflow-y-auto">
                     <Outlet />
                 </main>
             </div>

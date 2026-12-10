@@ -63,7 +63,8 @@ export default function ApplicationsPage() {
 
     return (
         <div className="h-full">
-            <div className="flex h-full flex-row items-start justify-start gap-4 overflow-x-auto pb-4 select-none" id='containerColumnsApplicationPage'
+            <div className={`flex h-full flex-row items-start justify-start gap-4 overflow-x-auto pb-4 select-none transition ${isVisible ? "blur-sm" : ""} bg-[url('/fond.jpeg')] bg-cover bg-center bg-no-repeat p-8 pt-15`}
+                id='containerColumnsApplicationPage'
                 onPointerDown={(e) => { setIsClicking(true); e.currentTarget.style.cursor = "grabbing"; setLastX(e.clientX) }}
                 onPointerUp={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
                 onPointerLeave={(e) => { setIsClicking(false); e.currentTarget.style.cursor = "default" }}
@@ -80,7 +81,7 @@ export default function ApplicationsPage() {
 
                             <ApplicationCard colums={columns} data={applications.filter(card => card.state === column.label)} color={column.color} isMovingOnParent={isClicking}></ApplicationCard>
 
-                            <button onClick={() => clickTest()} className='flex mt-3 mb-2 py-1 px-3 justify-self-center self-center hover:cursor-pointer rounded-lg bg-[#ffd67d] hover:bg-[#ffcb57]'>
+                            <button onClick={() => clickTest()} className='flex mt-3 mb-2 py-1 shadow-lg px-3 justify-self-center self-center hover:cursor-pointer rounded-lg bg-[#ffd67d] hover:bg-[#ffcb57]'>
                                 + Ajouter
                             </button>
                         </div>
